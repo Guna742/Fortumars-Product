@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — FortuMars</title>
+    <meta name="description"
+        content="Get in touch with FortuMars. We're here to help with AI solutions, software development, and digital transformation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <style>
+        /* ---- Contact Page Styles ---- */
+        .contact-hero {
+            background: linear-gradient(135deg, #0066cc 0%, #00a86b 100%);
+            padding: 5rem 0 8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            top: -200px;
+            right: -100px;
+            animation: floatBlob 8s ease-in-out infinite;
+        }
+
+        .contact-hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -150px;
+            left: -80px;
+            animation: floatBlob 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBlob {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05);
+            }
+        }
+
+        .contact-hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-cards-section {
+            margin-top: -4rem;
+            padding: 0 0 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            animation: slideUp 0.6s ease both;
+        }
+
+        .info-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .info-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .info-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 102, 204, 0.18);
+        }
+
+        .info-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+        }
+
+        .info-card-icon.blue {
+            background: linear-gradient(135deg, #e8f0fe, #c0d8ff);
+        }
+
+        .info-card-icon.green {
+            background: linear-gradient(135deg, #e6f4ea, #b7e4bf);
+        }
+
+        .info-card-icon.orange {
+            background: linear-gradient(135deg, #fef3e2, #fdd9a3);
+        }
+
+        .info-card h3 {
+            font-size: 1rem;
+            color: #5f6368;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-card a,
+        .info-card p {
+            color: #202124;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            margin: 0;
+        }
+
+        .info-card a:hover {
+            color: #0066cc;
+        }
+
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .offices-section {}
+
+        .offices-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: #202124;
+        }
+
+        .office-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .office-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid #e8eaed;
+            transition: all 0.25s;
+        }
+
+        .office-item:hover {
+            background: #e8f0fe;
+            border-color: #0066cc;
+            transform: translateX(6px);
+        }
+
+        .office-flag {
+            font-size: 2rem;
+        }
+
+        .office-info strong {
+            display: block;
+            color: #202124;
+            font-weight: 600;
+        }
+
+        .office-info span {
+            font-size: 0.875rem;
+            color: #5f6368;
+        }
+
+        .contact-form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.08);
+            animation: slideUp 0.7s ease 0.4s both;
+        }
+
+        .contact-form-card h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-card>p {
+            color: #5f6368;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #5f6368;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #dadce0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0066cc;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, #0066cc, #00a86b);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.35);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: #1e8e3e;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .success-msg .check {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="header-logo">
+                    <img src="./assets/icons/brand-logo.svg" alt="FortuMars Logo" class="logo-icon">
+                    <strong>FortuMars</strong>
+                </a>
+                <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                    <a href="products.html" class="header-nav-link">Products</a>
+                    <a href="fortumars.html" class="header-nav-link">About</a>
+                    <a href="contact.html" class="header-nav-link" style="color:#0066cc; font-weight:700;">Contact</a>
+                </nav>
+                <div class="header-search">
+                    <svg class="header-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" class="header-search-input" placeholder="Search..." aria-label="Search">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- Hero -->
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Let's Build Something Great</h1>
+                <p>Reach out to our team — we respond within 24 hours.</p>
+            </div>
+        </section>
+
+        <!-- Info Cards + Form -->
+        <section class="contact-cards-section">
+            <div class="container">
+                <!-- Top Info Cards -->
+                <div class="contact-info-cards">
+                    <div class="info-card">
+                        <div class="info-card-icon blue">📧</div>
+                        <h3>Email Us</h3>
+                        <a href="mailto:info@fortumars.com">info@fortumars.com</a>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon green">📞</div>
+                        <h3>Call Us</h3>
+                        <a href="tel:+917806966379">+91 780 696 6379</a>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon orange">🌐</div>
+                        <h3>Website</h3>
+                        <a href="https://www.fortumars.com" target="_blank">www.fortumars.com</a>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Offices + Form -->
+                <div class="contact-main-grid">
+                    <!-- Offices -->
+                    <div class="offices-section">
+                        <h2>Our Global Offices</h2>
+                        <div class="office-list">
+                            <div class="office-item">
+                                <span class="office-flag">🇮🇳</span>
+                                <div class="office-info">
+                                    <strong>India</strong>
+                                    <span>Headquarters · Asia Pacific</span>
+                                </div>
+                            </div>
+                            <div class="office-item">
+                                <span class="office-flag">🇬🇧</span>
+                                <div class="office-info">
+                                    <strong>United Kingdom</strong>
+                                    <span>Europe Office</span>
+                                </div>
+                            </div>
+                            <div class="office-item">
+                                <span class="office-flag">🇸🇬</span>
+                                <div class="office-info">
+                                    <strong>Singapore</strong>
+                                    <span>South East Asia</span>
+                                </div>
+                            </div>
+                            <div class="office-item">
+                                <span class="office-flag">🇦🇪</span>
+                                <div class="office-info">
+                                    <strong>UAE</strong>
+                                    <span>Middle East Office</span>
+                                </div>
+                            </div>
+                            <div class="office-item">
+                                <span class="office-flag">🌍</span>
+                                <div class="office-info">
+                                    <strong>Africa</strong>
+                                    <span>Africa Region</span>
+                                </div>
+                            </div>
+                            <div class="office-item">
+                                <span class="office-flag">🇱🇰</span>
+                                <div class="office-info">
+                                    <strong>Sri Lanka</strong>
+                                    <span>South Asia Office</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-card">
+                        <h2>Send Us a Message</h2>
+                        <p>Fill in the details and we'll get back to you shortly.</p>
+                        <form id="contact-form-page">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="c-name">Full Name</label>
+                                    <input type="text" id="c-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-email">Email Address</label>
+                                    <input type="email" id="c-email" placeholder="john@company.com" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="c-phone">Phone Number</label>
+                                    <input type="tel" id="c-phone" placeholder="+1 (555) 000-0000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-service">Service Interested In</label>
+                                    <select id="c-service">
+                                        <option value="">Select a service...</option>
+                                        <option>AI Research &amp; Development</option>
+                                        <option>Custom Software Development</option>
+                                        <option>ERP Development</option>
+                                        <option>CRM Development</option>
+                                        <option>Mobile App Development</option>
+                                        <option>Branding &amp; Identity</option>
+                                        <option>Web Design &amp; Development</option>
+                                        <option>Digital Marketing</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="c-message">Your Message</label>
+                                <textarea id="c-message" placeholder="Tell us about your project..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">Send Message →</button>
+                        </form>
+                        <div class="success-msg" id="success-msg">
+                            <span class="check">✅</span>
+                            Thank you! We'll be in touch within 24 hours.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FortuMars. All rights reserved. | Founded in 2017</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form-page').addEventListener('submit', function (e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+        });
+    </script>
+</body>
+
+</html>

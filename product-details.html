@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — FortuMars</title>
+    <meta name="description" content="Explore detailed information about FortuMars products and plans.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="header-logo">
+                    <img src="./assets/icons/brand-logo.svg" alt="FortuMars Logo" class="logo-icon"
+                        onerror="this.style.display='none'">
+                    <strong>FortuMars</strong>
+                </a>
+                <nav class="header-nav">
+                    <a href="products.html" class="header-nav-link">Products</a>
+                    <a href="fortumars.html" class="header-nav-link">About</a>
+                    <a href="contact.html" class="header-nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Breadcrumb -->
+        <div style="background:var(--color-surface);border-bottom:1px solid var(--color-border);padding:0.75rem 0;">
+            <div class="container">
+                <nav aria-label="Breadcrumb"
+                    style="display:flex;gap:0.5rem;align-items:center;font-size:0.875rem;color:var(--color-text-secondary);">
+                    <a href="index.html" style="color:var(--color-text-secondary);">Home</a>
+                    <span>›</span>
+                    <a href="products.html" style="color:var(--color-text-secondary);">Products</a>
+                    <span>›</span>
+                    <span id="breadcrumb-name"
+                        style="color:var(--color-text-primary);font-weight:500;">Loading...</span>
+                </nav>
+            </div>
+        </div>
+
+        <div id="product-content">
+            <div class="text-center section">
+                <h1>Loading Product Details...</h1>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FortuMars. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/js/main.js"></script>
+    <script>
+        // Extra plan data keyed by product id
+        const planData = {
+            default: {
+                plans: [
+                    {
+                        name: 'Starter', icon: '🌱', tagline: 'For small teams getting started',
+                        features: ['Up to 5 users', 'Core features included', 'Email support', 'Monthly reporting', '5 GB storage'],
+                        popular: false
+                    },
+                    {
+                        name: 'Professional', icon: '⚡', tagline: 'For growing businesses',
+                        features: ['Up to 50 users', 'All Starter features', 'Priority support', 'Advanced analytics', '50 GB storage', 'API access', 'Custom integrations'],
+                        popular: true
+                    },
+                    {
+                        name: 'Enterprise', icon: '🏢', tagline: 'For large organizations',
+                        features: ['Unlimited users', 'All Pro features', 'Dedicated account manager', 'SLA guarantee', 'Unlimited storage', 'Custom development', 'On-premise option', 'SSO & compliance'],
+                        popular: false
+                    }
+                ],
+                specs: [
+                    { icon: '🚀', title: 'High Performance', desc: 'Built for speed and scale across any workload.' },
+                    { icon: '🔒', title: 'Enterprise Security', desc: 'Multi-layer protection, SOC2 compliant.' },
+                    { icon: '🔗', title: 'Seamless Integration', desc: 'Connects effortlessly with your existing tools.' },
+                    { icon: '📊', title: 'Real-time Analytics', desc: 'Live dashboards and instant business insights.' }
+                ]
+            }
+        };
+
+        // Product-specific images
+        const productImages = {
+            'ai-research': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=900',
+            'custom-software': 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=900',
+            'erp-development': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=900',
+            'crm-development': 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900',
+            'mobile-apps': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=900',
+            'branding': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=900',
+            'web-development': 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=900',
+            'digital-marketing': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=900'
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products.find(p => p.id === productId);
+            const contentDiv = document.getElementById('product-content');
+            const breadcrumb = document.getElementById('breadcrumb-name');
+
+            if (!product) {
+                contentDiv.innerHTML = `
+                <div class="text-center section">
+                    <div style="font-size:4rem;margin-bottom:1rem;">🔍</div>
+                    <h1>Product Not Found</h1>
+                    <p style="color:var(--color-text-secondary);margin-bottom:2rem;">The product you are looking for does not exist or has been moved.</p>
+                    <a href="products.html" class="btn btn-primary">View All Products</a>
+                </div>`;
+                return;
+            }
+
+            document.title = `${product.title} — FortuMars`;
+            if (breadcrumb) breadcrumb.textContent = product.title;
+
+            const imgSrc = productImages[product.id] || product.image;
+            const plans = (planData[product.id] || planData.default).plans;
+            const specs = (planData[product.id] || planData.default).specs;
+
+            const plansHTML = plans.map((plan, i) => `
+            <div class="plan-card ${plan.popular ? 'popular' : ''}" style="transition-delay:${i * 0.15}s;">
+                ${plan.popular ? '<div class="plan-popular-badge">Most Popular</div>' : ''}
+                <div class="plan-icon">${plan.icon}</div>
+                <div class="plan-name">${plan.name}</div>
+                <div class="plan-tagline">${plan.tagline}</div>
+                <ul class="plan-features">
+                    ${plan.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+                <a href="contact.html" class="plan-cta">Get Started</a>
+            </div>`).join('');
+
+            const specsHTML = specs.map((s, i) => `
+            <div class="spec-card" style="transition-delay:${i * 0.1}s;">
+                <div class="spec-card-icon">${s.icon}</div>
+                <h4>${s.title}</h4>
+                <p>${s.desc}</p>
+            </div>`).join('');
+
+            contentDiv.innerHTML = `
+            <section class="plan-detail-section">
+                <div class="container">
+                    <!-- Hero -->
+                    <div class="plan-detail-hero" id="detail-hero">
+                        <div>
+                            <div class="plan-badge">FortuMars Product</div>
+                            <div class="plan-icon-wrap">${product.icon}</div>
+                            <h1 style="font-size:2.75rem;line-height:1.15;margin-bottom:1rem;">${product.title}</h1>
+                            <p style="font-size:1.1rem;color:var(--color-primary);font-weight:600;margin-bottom:1.25rem;">${product.tagline}</p>
+                            <p style="font-size:1rem;line-height:1.8;color:var(--color-text-secondary);margin-bottom:2rem;">${product.description} This solution is built using state-of-the-art technologies including advanced AI models, scalable cloud infrastructure, and intuitive user interfaces. Our experts ensure every implementation is tailored to your specific business needs.</p>
+                            <div class="hero-actions">
+                                <a href="contact.html" class="btn btn-primary">Get Started Now</a>
+                                <a href="products.html" class="btn btn-secondary">← Back to Products</a>
+                            </div>
+                        </div>
+                        <div class="plan-visual-wrap">
+                            <img src="${imgSrc}" alt="${product.title}"
+                                 onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=900'">
+                            <div class="plan-visual-overlay">✅ Enterprise Ready</div>
+                        </div>
+                    </div>
+
+                    <!-- Plans -->
+                    <div style="text-align:center;margin-bottom:1rem;">
+                        <div class="section-label">Pricing &amp; Plans</div>
+                        <h2 style="margin-bottom:0.5rem;">Choose the right plan for you</h2>
+                        <p style="color:var(--color-text-secondary);">Flexible options for every stage of growth.</p>
+                    </div>
+                    <div class="plans-grid" id="plans-grid">
+                        ${plansHTML}
+                    </div>
+
+                    <!-- Spec Cards -->
+                    <div style="text-align:center;margin-top:3rem;margin-bottom:1rem;">
+                        <div class="section-label">Why Choose This?</div>
+                        <h2>Built for Performance &amp; Security</h2>
+                    </div>
+                    <div class="spec-cards-grid" id="specs-grid">
+                        ${specsHTML}
+                    </div>
+
+                    <!-- CTA Banner -->
+                    <div style="margin-top:4rem;padding:3rem;background:linear-gradient(135deg,#0066cc,#00a86b);border-radius:20px;text-align:center;color:white;">
+                        <h2 style="color:white;margin-bottom:0.75rem;">Ready to transform your business?</h2>
+                        <p style="color:rgba(255,255,255,0.85);margin-bottom:1.75rem;font-size:1.05rem;">Our team of experts is ready to help you get started with ${product.title}.</p>
+                        <div class="hero-actions" style="justify-content:center;">
+                            <a href="contact.html" class="btn" style="background:white;color:var(--color-primary);font-weight:700;">Talk to an Expert</a>
+                            <a href="products.html" class="btn" style="background:transparent;color:white;border:2px solid rgba(255,255,255,0.6);">View All Products</a>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+
+            // Trigger animations via IntersectionObserver
+            requestAnimationFrame(() => {
+                const hero = document.getElementById('detail-hero');
+                if (hero) setTimeout(() => hero.classList.add('visible'), 100);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                document.querySelectorAll('.plan-card, .spec-card').forEach(el => observer.observe(el));
+            });
+        });
+    </script>
+</body>
+
+</html>

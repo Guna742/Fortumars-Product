@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — FortuMars</title>
+    <meta name="description"
+        content="Explore intelligent products & services — AI tools, enterprise solutions, and developer platforms.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="header-logo">
+                    <img src="./assets/icons/brand-logo.svg" alt="FortuMars Logo" class="logo-icon"
+                        onerror="this.style.display='none'">
+                    <strong>FortuMars</strong>
+                </a>
+                <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                    <a href="products.html" class="header-nav-link active">Products</a>
+                    <a href="fortumars.html" class="header-nav-link">About</a>
+                    <a href="contact.html" class="header-nav-link">Contact</a>
+                </nav>
+                <div class="header-search">
+                    <svg class="header-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" class="header-search-input" id="header-search" placeholder="Search products..."
+                        aria-label="Search products">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- Marquee -->
+        <div class="marquee-container" aria-hidden="true">
+            <div class="marquee-content">
+                <span class="marquee-item">AI Research &amp; Development</span>
+                <span class="marquee-item">Custom Software Development</span>
+                <span class="marquee-item">ERP Development</span>
+                <span class="marquee-item">CRM Development</span>
+                <span class="marquee-item">Mobile App Development</span>
+                <span class="marquee-item">Branding &amp; Identity</span>
+                <span class="marquee-item">Web Design &amp; Development</span>
+                <span class="marquee-item">Digital Marketing</span>
+                <span class="marquee-item">AI Research &amp; Development</span>
+                <span class="marquee-item">Custom Software Development</span>
+                <span class="marquee-item">ERP Development</span>
+                <span class="marquee-item">CRM Development</span>
+                <span class="marquee-item">Mobile App Development</span>
+                <span class="marquee-item">Branding &amp; Identity</span>
+                <span class="marquee-item">Web Design &amp; Development</span>
+                <span class="marquee-item">Digital Marketing</span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content text-left">
+                        <div class="hero-badge">✨ Trusted by 200+ businesses worldwide</div>
+                        <h1 id="hero-title">Helpful products,<br>built with <span
+                                style="background: linear-gradient(90deg,#0066cc,#00a86b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">you
+                                in mind</span></h1>
+                        <p class="hero-subtitle">Discover our comprehensive suite of AI-powered tools, enterprise
+                            solutions, and developer platforms designed to accelerate your digital transformation
+                            journey.</p>
+                        <div class="hero-actions">
+                            <a href="#product-carousel" class="btn btn-primary">Explore Products ↓</a>
+                            <a href="contact.html" class="btn btn-secondary">Talk to an Expert</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=900"
+                                alt="Product showcase" class="img-responsive hero-img"
+                                onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=900'">
+                            <div class="hero-floating-chip chip-1">🚀 500+ Projects Delivered</div>
+                            <div class="hero-floating-chip chip-2">🌍 6 Global Offices</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             IMAGE CAROUSEL SECTION
+             ========================================= -->
+        <section id="product-carousel" class="product-carousel-section" aria-labelledby="carousel-title">
+            <div class="container">
+                <div class="text-center" style="margin-bottom:2rem;">
+                    <div class="section-label">All Products</div>
+                    <h2 id="carousel-title">Explore Our Solutions</h2>
+                    <p style="color:var(--color-text-secondary);max-width:560px;margin:0 auto;">Each solution is
+                        tailored for real business impact — scroll through our portfolio.</p>
+                </div>
+
+                <div class="carousel-wrapper" id="main-carousel">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Slides injected by JS -->
+                    </div>
+                    <button class="carousel-btn prev" id="carousel-prev" aria-label="Previous product">&#8592;</button>
+                    <button class="carousel-btn next" id="carousel-next" aria-label="Next product">&#8594;</button>
+                </div>
+
+                <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Product slides"></div>
+                <div class="carousel-label" id="carousel-label"></div>
+            </div>
+        </section>
+
+        <!-- Filters + Grid -->
+        <section class="section" style="background: var(--color-surface);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom:2rem;">
+                    <div class="section-label">Browse</div>
+                    <h2 id="products-title">All Products</h2>
+                </div>
+                <div class="filters filters-centered">
+                    <select id="category-filter" class="filter-dropdown" aria-label="Filter by category">
+                        <option value="all">All Products</option>
+                        <option value="featured">Featured</option>
+                        <option value="business">For Business</option>
+                        <option value="developers">For Developers</option>
+                    </select>
+                    <select id="sort-filter" class="filter-dropdown" aria-label="Sort products">
+                        <option value="popular">Popular</option>
+                        <option value="new">New</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                    <input type="search" id="product-search" class="filter-search" placeholder="Search products..."
+                        aria-label="Search products">
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid (zigzag) -->
+        <section id="product-grid" class="section">
+            <div class="container">
+                <div id="product-grid-container"></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section" style="background: linear-gradient(135deg,#0066cc,#00a86b);"
+            aria-labelledby="cta-title">
+            <div class="container text-center">
+                <h2 id="cta-title" style="color:white;margin-bottom:1rem;">Ready to get started?</h2>
+                <p style="color:rgba(255,255,255,0.85);max-width:560px;margin:0 auto 2rem;">Contact our team to discuss
+                    how our products can help transform your business.</p>
+                <div class="hero-actions" style="justify-content:center;">
+                    <a href="contact.html" class="btn"
+                        style="background:white;color:var(--color-primary);font-weight:700;">Talk to an Expert</a>
+                    <a href="fortumars.html" class="btn"
+                        style="background:transparent;color:white;border:2px solid rgba(255,255,255,0.6);">Learn About
+                        FortuMars</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="product-details.html?id=ai-research">AI Research</a></li>
+                        <li><a href="product-details.html?id=custom-software">Software Development</a></li>
+                        <li><a href="product-details.html?id=mobile-apps">Mobile Apps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="fortumars.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FortuMars. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderProductGrid(products);
+            initCarousel();
+        });
+
+        // ---- CAROUSEL ----
+        function initCarousel() {
+            const track = document.getElementById('carousel-track');
+            const dotsContainer = document.getElementById('carousel-dots');
+            const label = document.getElementById('carousel-label');
+            let current = 0;
+            let autoTimer;
+
+            // Build slides
+            products.forEach((p, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <img src="${p.image}" alt="${p.title}"
+                         onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=900'">
+                    <div class="carousel-slide-overlay">
+                        <h3>${p.icon} ${p.title}</h3>
+                        <p>${p.tagline}</p>
+                        <a href="product-details.html?id=${p.id}">View Details →</a>
+                    </div>`;
+                track.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-label', p.title);
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            });
+
+            function goTo(n) {
+                const slides = track.querySelectorAll('.carousel-slide');
+                const dots = dotsContainer.querySelectorAll('.carousel-dot');
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (n + products.length) % products.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+                track.style.transform = `translateX(-${current * 100}%)`;
+                label.textContent = `${current + 1} / ${products.length} — ${products[current].title}`;
+                resetAuto();
+            }
+
+            function resetAuto() {
+                clearInterval(autoTimer);
+                autoTimer = setInterval(() => goTo(current + 1), 4500);
+            }
+
+            document.getElementById('carousel-prev').addEventListener('click', () => goTo(current - 1));
+            document.getElementById('carousel-next').addEventListener('click', () => goTo(current + 1));
+
+            // Keyboard
+            document.getElementById('main-carousel').addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft') goTo(current - 1);
+                if (e.key === 'ArrowRight') goTo(current + 1);
+            });
+
+            // Touch swipe
+            let touchStartX = 0;
+            track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', e => {
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
+            }, { passive: true });
+
+            goTo(0);
+        }
+    </script>
+</body>
+
+</html>
